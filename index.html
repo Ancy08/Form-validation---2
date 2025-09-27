@@ -39,21 +39,21 @@
     submit.addEventListener("click", function () {
         event.preventDefault()
         var inputtagRegex = /^.{150,200}$/
-
-
         var inputtag = document.getElementById("inputtag")
         var validate = true
         {
             if (inputtagRegex.test(inputtag.value) == false) {
                 document.querySelector(".error").style.display = "inline"
+                validate = false
             }
             else {
-                document.querySelector("error").style.display = "none"
+                document.querySelector(".error").style.display = "none"
             }
         }
         if (validate == true) {
             alert("You have submitted the feedback successfully")
         }
+    
     })
 </script>
 
