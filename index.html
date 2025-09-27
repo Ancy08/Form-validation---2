@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form 2</title>
+    <!--Tailwind CSS CDN Link-->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css
+" rel="stylesheet">
+</head>
+
+<body class="bg-green-200 text-center mt-20 ">
+    <h1 class="text-3xl font-bold my-2">Students feedback Open Ended</h1>
+    <div>
+
+        <input id="inputtag" class="my-1 border border-black-400 h-40 w-96" type="text" placeholder=" Text Area">
+        <p id="charCounter" class="text-sm text-gray-700 my-1">0/200 Characters</p>
+        <span class="error">Your feedback should be between 150 to 200 Characters</span>
+        <br>
+        <input id="submit" type="Submit" class="cursor-pointer my-3 py-1 px-6 rounded-md ">
+    </div>
+</body>
+<style>
+    .error {
+        color: red;
+        display: none;
+    }
+</style>
+<script>
+    const inputtag = document.getElementById("inputtag")
+    const charCounter = document.getElementById("charCounter")
+    var submit = document.getElementById("submit")
+    inputtag.addEventListener("input",function(){
+        const typed = inputtag.value.length;
+        const limit =200;
+        charCounter.textContent = `${typed}/${limit} characters`;
+    })
+    submit.addEventListener("click", function () {
+        event.preventDefault()
+        var inputtagRegex = /^.{150,200}$/
+
+
+        var inputtag = document.getElementById("inputtag")
+        var validate = true
+        {
+            if (inputtagRegex.test(inputtag.value) == false) {
+                document.querySelector(".error").style.display = "inline"
+            }
+            else {
+                document.querySelector("error").style.display = "none"
+            }
+        }
+        if (validate == true) {
+            alert("You have submitted the feedback successfully")
+        }
+    })
+</script>
+
+</html>
